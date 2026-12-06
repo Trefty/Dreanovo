@@ -1,32 +1,25 @@
 # SentinelAI
 
-**Agentic Test Automation | Security Testing | Performance Engineering**
+I am building an AI-driven test automation platform focused on penetration testing, bulk test execution and load testing.
 
-Independent six-month portfolio project (December 2026–June 2027). SentinelAI is intended to automate repeatable batches of functional and security tests, run controlled load experiments against an isolated laboratory, and use AI to plan, triage and explain evidence.
+## Architecture
 
-## Current milestone: 01 — Learn the foundation
+Test inventory → Batch scheduler → Scope validation → Test runners → Evidence store → AI analysis
 
-Implemented: synthetic FastAPI endpoints, input validation, optional token authentication, baseline response headers, exact-target allowlist, isolated Docker Compose network and a regression suite. The 19 expected test cases have not yet been validated on the owner's Linux environment.
+**Stack:** Python, FastAPI, pytest, Docker. Planned: OWASP ZAP, Locust, Claude, MCP, Prometheus and Grafana.
 
-No penetration scan, load-testing engine, AI agent or MCP integration is implemented yet.
+## Current progress
 
-## Start here
+I implemented a local FastAPI lab, input validation, authentication checks, target allowlisting and 19 regression test cases. Runtime validation is pending.
 
-Follow [Lesson 01](docs/lessons/01-first-test.md). Read [the six-month roadmap](docs/ROADMAP.md) and [security boundaries](SECURITY.md).
+## Run locally
 
 ```bash
 sudo docker compose up --build -d
-sudo docker compose ps
 curl -fsS http://127.0.0.1:8000/health
 sudo docker compose run --rm lab python -m pytest -q -p no:cacheprovider
 ```
 
-Open http://127.0.0.1:8000/docs for local API documentation. The optional protected endpoint returns 503 until LAB_TOKEN is configured locally. Stop with `sudo docker compose down`.
+[API documentation](http://127.0.0.1:8000/docs) · [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md)
 
-## Intended workflow
-
-Test inventory → batch scheduler → scope and approval checks → isolated execution → structured evidence → AI analysis → regression report.
-
-Security testing is the primary focus; bulk execution means repeatable batches of test cases, not unrestricted traffic. Load experiments will use explicit local targets, bounded concurrency and duration, resource budgets and stop conditions. AI cannot override these controls.
-
-No employer code, credentials or production data.
+I restrict testing to authorized, isolated environments.
