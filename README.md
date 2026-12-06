@@ -1,6 +1,6 @@
 # SentinelAI
 
-I am building an AI-driven test automation platform focused on penetration testing, bulk test execution and load testing.
+Building an AI-driven test automation platform focused on penetration testing, bulk test execution and load testing.
 
 ## Architecture
 
@@ -10,7 +10,7 @@ Test inventory → Batch scheduler → Scope validation → Test runners → Evi
 
 ## Current progress
 
-I implemented a local FastAPI lab, input validation, authentication checks, target allowlisting and 19 regression test cases. Runtime validation is pending.
+Implemented a local FastAPI lab, input validation, authentication checks, target allowlisting and 19 regression test cases. Runtime validation is pending.
 
 ## Run locally
 
@@ -22,4 +22,3 @@ sudo docker compose run --rm lab python -m pytest -q -p no:cacheprovider
 
 [API documentation](http://127.0.0.1:8000/docs) · [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md)
 
-I restrict testing to authorized, isolated environments.
