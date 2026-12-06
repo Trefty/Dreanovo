@@ -1,12 +1,18 @@
 # SentinelAI
 
-Agentic Security & Performance Testing Framework — independent portfolio project.
+**Agentic Test Automation | Security Testing | Performance Engineering**
 
-## Phase 1 — Local API laboratory
+Independent six-month portfolio project (December 2026–June 2027). SentinelAI is intended to automate repeatable batches of functional and security tests, run controlled load experiments against an isolated laboratory, and use AI to plan, triage and explain evidence.
 
-Implemented: synthetic FastAPI endpoints, input validation, optional token authentication, baseline response headers, exact-target allowlist, isolated Docker Compose network and functional/security regression test suite. No AI integration, penetration scan or load testing yet.
+## Current milestone: 01 — Learn the foundation
 
-## Run on Linux
+Implemented: synthetic FastAPI endpoints, input validation, optional token authentication, baseline response headers, exact-target allowlist, isolated Docker Compose network and a regression suite. The 19 expected test cases have not yet been validated on the owner's Linux environment.
+
+No penetration scan, load-testing engine, AI agent or MCP integration is implemented yet.
+
+## Start here
+
+Follow [Lesson 01](docs/lessons/01-first-test.md). Read [the six-month roadmap](docs/ROADMAP.md) and [security boundaries](SECURITY.md).
 
 ```bash
 sudo docker compose up --build -d
@@ -15,17 +21,12 @@ curl -fsS http://127.0.0.1:8000/health
 sudo docker compose run --rm lab python -m pytest -q -p no:cacheprovider
 ```
 
-Open http://127.0.0.1:8000/docs for the local API documentation. The optional protected endpoint returns 503 until LAB_TOKEN is configured locally. Stop with `sudo docker compose down`.
+Open http://127.0.0.1:8000/docs for local API documentation. The optional protected endpoint returns 503 until LAB_TOKEN is configured locally. Stop with `sudo docker compose down`.
 
-The test suite includes 19 collected cases (10 lab tests and 9 target-policy cases). Runtime execution is pending on the owner's Linux environment.
+## Intended workflow
 
-## Roadmap
+Test inventory → batch scheduler → scope and approval checks → isolated execution → structured evidence → AI analysis → regression report.
 
-1. Local lab and regression tests.
-2. Authorized security assessment with OWASP ZAP in an isolated environment.
-3. Bounded load tests and performance metrics.
-4. Claude and MCP integration with deterministic authorization gates.
-5. Anomaly detection and evidence-grounded analysis.
-6. Dashboard and reproducible reports.
+Security testing is the primary focus; bulk execution means repeatable batches of test cases, not unrestricted traffic. Load experiments will use explicit local targets, bounded concurrency and duration, resource budgets and stop conditions. AI cannot override these controls.
 
-See [SECURITY.md](SECURITY.md). No employer code, credentials or production data.
+No employer code, credentials or production data.
