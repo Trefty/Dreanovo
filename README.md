@@ -1,23 +1,22 @@
-# SentinelAI
+# TestDNA
 
-**AI-driven distributed systems validation platform**
+**Intelligent Self-Evolving Test Framework**
 
-I am building an independent platform for automated system validation, security assessment and performance engineering, extending my background in Linux, distributed systems, integration and test automation into applied AI engineering.
+I am building an AI-driven framework that generates, organizes and maintains regression test suites from API contracts, structured inputs and confirmed defects.
 
 ## Architecture
 
-Test inventory → Policy gateway → Job scheduler → Isolated test runners → Evidence store → AI diagnostics
+API contracts → Claude test planner → Schema and policy validation → Batch execution → Evidence store → Regression feedback
 
-- Execution: Python, FastAPI, pytest, Docker; planned Kubernetes workers.
-- Validation: bulk regression, authorized penetration testing and bounded load experiments.
-- Observability: planned metrics, logs, traces and performance baselines.
-- Intelligence: planned Claude/MCP integration, evidence-grounded triage, anomaly detection and evaluation.
+**Core:** Python, FastAPI, pytest, Docker.
+
+**Planned:** Claude/MCP, contract change detection, semantic deduplication, authorized security testing, bounded load testing and evidence-based reports.
 
 ## Progress
 
-I implemented a local FastAPI lab, input validation, authentication checks, target allowlisting and 19 regression test cases. Runtime validation is pending. Distributed execution, security scanning, load testing and AI integration are planned.
+I implemented a local API lab, input validation, authentication checks, target allowlisting and 19 regression test cases. Runtime validation is pending.
 
-## Local execution
+## Run locally
 
 ```bash
 sudo docker compose up --build -d
@@ -27,4 +26,4 @@ sudo docker compose run --rm lab python -m pytest -q -p no:cacheprovider
 
 [Roadmap](docs/ROADMAP.md) · [Security](SECURITY.md)
 
-I use synthetic data and authorized isolated environments only. This is an independent project, not an employer system.
+I use synthetic data and authorized isolated environments. AI-generated test changes require validation and review; existing assertions are never silently weakened.
