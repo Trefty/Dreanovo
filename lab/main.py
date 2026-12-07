@@ -1,11 +1,11 @@
-"""Synthetic API laboratory for TestDNA. No production data."""
+"""Synthetic API laboratory for Dreanovo. No production data."""
 import os
 from secrets import compare_digest
 from typing import Annotated
 from fastapi import FastAPI, Header, HTTPException, Response
 from pydantic import BaseModel, Field, ConfigDict
 
-app = FastAPI(title="TestDNA Test Lab", version="0.1.0")
+app = FastAPI(title="Dreanovo Test Lab", version="0.1.0")
 CATALOG = {1: {"id": 1, "name": "Demo service", "status": "active"},
            2: {"id": 2, "name": "Synthetic worker", "status": "active"}}
 
